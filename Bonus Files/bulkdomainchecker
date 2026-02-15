@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# Check if at least one domain is provided
+if [ "$#" -lt 1 ]; then
+  echo "Usage: $0 domain1 [domain2 ... domainN]"
+  exit 1
+fi
+
+# Output file
+output_file="domain_checker_results.md"
+
+# Clear the output file if it already exists
+> "$output_file"
+
+for domain in "$@"; do
+  echo "Running for $domain..."
+  
+  echo "## Results for $domain" >> "$output_file"
+  echo "### SOA Records for $domain" >> "$output_file"
+  dig +multiline "$domain" SOA >> "$output_file"
+  echo "### A Records for $domain" >> "$output_file"
+  dig +multiline "$domain" A >> "$output_file"
+  echo "### MX Records for $domain" >> "$output_file"
+  dig +multiline "$domain" MX >> "$output_file"
+#  echo "### WHOIS for $domain" >> "$output_file"
+#  whois "$domain" >> "$output_file"
+  
+  echo "-----------------------------------" >> "$output_file"
+done
